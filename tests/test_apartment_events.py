@@ -45,7 +45,3 @@ def test_apartment_events_report(tmp_path):
 
     with pytest.raises(ValueError):
         manager.generate_apartment_events_report("nieistniejace-mieszkanie")
-
-
-def test_intentional_failure():
-    assert 1 == 2
