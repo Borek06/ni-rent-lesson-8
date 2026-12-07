@@ -1,19 +1,19 @@
-from pydantic import BaseModel
-from typing import Dict, List
-
 import json
+
+from pydantic import BaseModel
 
 
 class Parameters(BaseModel):
-    apartments_json_path: str = 'data/apartments.json'
-    tenants_json_path: str = 'data/tenants.json'
-    transfers_json_path: str = 'data/transfers.json'
-    bills_json_path: str = 'data/bills.json'
-    tenants_blacklist_json_path: str = 'data/tenants_blacklist.json'
-    apartment_events_json_path: str = 'data/apartment_events.json'
+    apartments_json_path: str = "data/apartments.json"
+    tenants_json_path: str = "data/tenants.json"
+    transfers_json_path: str = "data/transfers.json"
+    bills_json_path: str = "data/bills.json"
+    tenants_blacklist_json_path: str = "data/tenants_blacklist.json"
+    apartment_events_json_path: str = "data/apartment_events.json"
 
     max_transfer_pln: float = 4500.0
     max_refund_pln: float = 2500.0
+
 
 class Room(BaseModel):
     name: str
@@ -25,17 +25,17 @@ class Apartment(BaseModel):
     name: str
     location: str
     area_m2: float
-    rooms: Dict[str, Room]
+    rooms: dict[str, Room]
 
     @staticmethod
-    def from_json_file(file_path: str) -> Dict[str,'Apartment']:
+    def from_json_file(file_path: str) -> dict[str, "Apartment"]:
         data = None
-        with open(file_path, 'r') as file:
+        with open(file_path) as file:
             data = json.load(file)
         assert isinstance(data, dict), "Expected a dictionary of apartments"
         return {key: Apartment(**apartment) for key, apartment in data.items()}
 
-    
+
 class Tenant(BaseModel):
     name: str
     apartment: str
@@ -46,22 +46,22 @@ class Tenant(BaseModel):
     date_agreement_to: str
 
     @staticmethod
-    def from_json_file(file_path: str) -> Dict[str,'Tenant']:
+    def from_json_file(file_path: str) -> dict[str, "Tenant"]:
         data = None
-        with open(file_path, 'r') as file:
+        with open(file_path) as file:
             data = json.load(file)
         assert isinstance(data, dict), "Expected a dictionary of tenants"
         return {key: Tenant(**tenant) for key, tenant in data.items()}
-    
+
 
 class TenantBlacklistEntry(BaseModel):
     tenant: str
     reason: str
 
     @staticmethod
-    def from_json_file(file_path: str) -> List['TenantBlacklistEntry']:
+    def from_json_file(file_path: str) -> list["TenantBlacklistEntry"]:
         data = None
-        with open(file_path, 'r') as file:
+        with open(file_path) as file:
             data = json.load(file)
         assert isinstance(data, list), "Expected a list of blacklist entries"
         return [TenantBlacklistEntry(**entry) for entry in data]
@@ -76,9 +76,9 @@ class Transfer(BaseModel):
     type: str | None = None
 
     @staticmethod
-    def from_json_file(file_path: str) -> List['Transfer']:
+    def from_json_file(file_path: str) -> list["Transfer"]:
         data = None
-        with open(file_path, 'r') as file:
+        with open(file_path) as file:
             data = json.load(file)
         assert isinstance(data, list), "Expected a list of transfers"
         return [Transfer(**transfer) for transfer in data]
@@ -93,9 +93,9 @@ class Bill(BaseModel):
     type: str
 
     @staticmethod
-    def from_json_file(file_path: str) -> List['Bill']:
+    def from_json_file(file_path: str) -> list["Bill"]:
         data = None
-        with open(file_path, 'r') as file:
+        with open(file_path) as file:
             data = json.load(file)
         assert isinstance(data, list), "Expected a list of bills"
         return [Bill(**bill) for bill in data]
@@ -130,9 +130,9 @@ class ApartmentEvent(BaseModel):
     solved: bool = False
 
     @staticmethod
-    def from_json_file(file_path: str) -> List['ApartmentEvent']:
+    def from_json_file(file_path: str) -> list["ApartmentEvent"]:
         data = None
-        with open(file_path, 'r') as file:
+        with open(file_path) as file:
             data = json.load(file)
         assert isinstance(data, list), "Expected a list of apartment events"
         return [ApartmentEvent(**event) for event in data]
